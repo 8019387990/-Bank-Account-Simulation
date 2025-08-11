@@ -1,0 +1,94 @@
+import java.util.ArrayList;
+import java.util.List;
+
+class Account {
+    private String accountHolderName;
+    private String accountNumber;
+    private double balance;
+    private List<String> transactionHistory;
+
+    public Account(String accountHolderName, String accountNumber, double initialBalance) {
+        this.accountHolderName = accountHolderName;
+        this.accountNumber = accountNumber;
+        this.balance = initialBalance;
+        this.transactionHistory = new ArrayList<>();
+        transactionHistory.add("Account created with initial balance: $" + initialBalance);
+    }
+
+    // Deposit method
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            transactionHistory.add("Deposited: $" + amount + " | New balance: $" + balance);
+            System.out.println("Successfully deposited $" + amount);
+        } else {
+            System.out.println("Deposit amount must be positive.");
+        }
+    }
+
+    // Withdraw method
+    public void withdraw(double amount) {
+        if (amount > 0) {
+            if (balance >= amount) {
+                balance -= amount;
+                transactionHistory.add("Withdrew: $" + amount + " | New balance: $" + balance);
+                System.out.println("Successfully withdrew $" + amount);
+            } else {
+                System.out.println("Insufficient balance to withdraw $" + amount);
+            }
+        } else {
+            System.out.println("Withdrawal amount must be positive.");
+        }
+    }
+
+    // Get current balance
+    public double getBalance() {
+        return balance;
+    }
+
+    // Print transaction history
+    public void printTransactionHistory() {
+        System.out.println("\nTransaction History for account: " + accountNumber);
+        for (String transaction : transactionHistory) {
+            System.out.println(transaction);
+        }
+    }
+
+    // Get account info
+    public void printAccountInfo() {
+        System.out.println("Account Holder: " + accountHolderName);
+        System.out.println("Account Number: " + accountNumber);
+        System.out.println("Current Balance: $" + balance);
+    }
+}
+
+public class BankSimulation {
+    public static void main(String[] args) {
+        // Create an account with initial balance
+        Account acc = new Account("John Doe", "123456789", 500.0);
+
+        acc.printAccountInfo();
+
+        // Simulate deposits and withdrawals
+        acc.deposit(200);
+        acc.withdraw(100);
+        acc.withdraw(700); // Should print insufficient balance
+        acc.deposit(50);
+
+        // Print final account info and transaction history
+        acc.printAccountInfo();
+        acc.printTransactionHistory();
+    }
+}
+      
+
+
+
+How to run:
+Save the code to a file named BankSimulation.java.
+
+Open your terminal/VS Code terminal.
+
+Compile: javac BankSimulation.java
+
+Run: java BankSimulation
